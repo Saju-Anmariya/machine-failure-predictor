@@ -1,0 +1,16 @@
+[project]
+name = "machine-failure-predictor"
+version = "1.0.0"
+description = "Predictive maintenance: flag factory machine failures from sensor data"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

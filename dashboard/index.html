@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Health – Predictive Maintenance</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Machine health</h1>
+      <p class="sub">Live failure risk from sensor data · <span id="model-line">loading model…</span></p>
+    </div>
+    <div class="live" id="live"><span class="dot"></span><span id="live-text">connecting…</span></div>
+  </header>
+
+  <section class="kpis" aria-label="Summary">
+    <div class="kpi"><span class="kpi-label">Machines</span><span class="kpi-value" id="k-machines">–</span></div>
+    <div class="kpi"><span class="kpi-label"><span class="status-icon ok" aria-hidden="true"></span>Healthy</span><span class="kpi-value" id="k-ok">–</span></div>
+    <div class="kpi"><span class="kpi-label"><span class="status-icon warning" aria-hidden="true"></span>Warning</span><span class="kpi-value" id="k-warning">–</span></div>
+    <div class="kpi"><span class="kpi-label"><span class="status-icon critical" aria-hidden="true"></span>Critical</span><span class="kpi-value" id="k-critical">–</span></div>
+    <div class="kpi"><span class="kpi-label">Open alerts</span><span class="kpi-value" id="k-alerts">–</span></div>
+    <div class="kpi"><span class="kpi-label">Readings scored</span><span class="kpi-value" id="k-readings">–</span></div>
+  </section>
+
+  <main class="layout">
+    <section aria-label="Machines">
+      <div class="grid" id="machines"></div>
+      <div class="empty" id="empty">
+        <h2>No sensor data yet</h2>
+        <p>Start the simulator in a second terminal:</p>
+        <code>python -m predictor.simulator</code>
+      </div>
+    </section>
+
+    <aside class="alerts" aria-label="Alerts">
+      <div class="alerts-head">
+        <h2>Alerts</h2>
+        <label class="toggle"><input type="checkbox" id="hide-acked"> Hide acknowledged</label>
+      </div>
+      <ol id="alerts"></ol>
+      <p class="muted" id="no-alerts">No alerts so far.</p>
+    </aside>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <footer class="foot">
+    Model trained on the <a href="https://doi.org/10.24432/C5HS5C" target="_blank" rel="noopener">AI4I 2020 Predictive Maintenance Dataset</a> (CC BY 4.0) ·
+    <a href="/docs">API docs</a> · <a href="/model/info">Model info</a>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest httpx ruff
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (downloads data and trains the model)
+        run: docker build -t machine-failure-predictor .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name api -p 8000:8000 machine-failure-predictor
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+            -d '{"machine_type":"L","air_temperature_k":300.1,"process_temperature_k":308.0,"rotational_speed_rpm":1300,"torque_nm":52,"tool_wear_min":120}'

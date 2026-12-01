@@ -1,0 +1,19 @@
+# docker compose up --build
+#   api        -> scores readings, serves the dashboard on http://localhost:8000
+#   simulator  -> six virtual machines streaming sensor data to the api
+services:
+  api:
+    build: .
+    image: machine-failure-predictor
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  simulator:
+    build: .          # same image as the api (reuses the build cache)
+    image: machine-failure-predictor
+    command: ["python", "-m", "predictor.simulator", "--api", "http://api:8000", "--machines", "6", "--interval", "1"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
